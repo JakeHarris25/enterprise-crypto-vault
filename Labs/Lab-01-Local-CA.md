@@ -1,4 +1,4 @@
-**Related notes:** [[00-Crypto-MOC]] · [[PKI]] · [[X509-CSR-SAN]] · [[TLS-1.3]] · [[PQC-Hybrid]]
+**Related notes:** [00-Crypto-MOC](../00-Crypto-MOC.md) · [PKI](../Notes/PKI.md) · [X509-CSR-SAN](../Notes/X509-CSR-SAN.md) · [TLS-1.3](../Notes/TLS-1.3.md) · [PQC-Hybrid](../Notes/PQC-Hybrid.md)
 
 ## Goal
 Stand up a local Root CA in `C:\Users\jmh00\crypto-labs\lab-01`, issue a leaf certificate with Subject Alternative Names (SANs), verify the certificate chain, run a local TLS 1.3 handshake, and trigger verification failures.
@@ -11,7 +11,7 @@ Stand up a local Root CA in `C:\Users\jmh00\crypto-labs\lab-01`, issue a leaf ce
 - [x] Sign `leaf.csr` with the Root CA, including `subjectAltName` (`DNS:localhost,IP:127.0.0.1`) and `extendedKeyUsage=serverAuth`
 - [x] Inspect `leaf.crt` (`openssl x509 -text -noout`) and confirm issuer, validity, and SANs
 - [x] Verify `leaf.crt` against `rootCA.crt` (`openssl verify -CAfile rootCA.crt leaf.crt`)
-- [x] Test a local [[TLS-1.3]] connection (`openssl s_server` / `openssl s_client`)
+- [x] Test a local [TLS-1.3](../Notes/TLS-1.3.md) connection (`openssl s_server` / `openssl s_client`)
 - [x] Trigger and document verification failures (untrusted issuer + hostname mismatch)
 
 ## Proven Commands

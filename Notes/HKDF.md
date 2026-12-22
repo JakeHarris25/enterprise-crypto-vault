@@ -1,8 +1,8 @@
 **What it is:** HMAC-based Key Derivation Function — a one-way KDF that splits one master secret into independent, purpose-bound subkeys using a `salt` and context label (`info`) so a leaked subkey cannot expose the master secret or sibling keys.
 
-**Connects to:** [[HMAC]] · [[TLS-1.3]] · [[00-Crypto-MOC]] · [[OpenSSL-Cheatsheet]] · [[Lab-00-Primitives]]
+**Connects to:** [HMAC](HMAC.md) · [TLS-1.3](TLS-1.3.md) · [00-Crypto-MOC](../00-Crypto-MOC.md) · [OpenSSL-Cheatsheet](OpenSSL-Cheatsheet.md) · [Lab-00-Primitives](../Labs/Lab-00-Primitives.md)
 
-### How I proved it ([[Lab-00-Primitives]])
+### How I proved it ([Lab-00-Primitives](../Labs/Lab-00-Primitives.md))
 ```powershell
 openssl kdf -digest SHA256 -kdfopt salt:lab00-salt -kdfopt info:encryption-key -kdfopt hexkey:$key -keylen 32 HKDF
 openssl kdf -digest SHA256 -kdfopt salt:lab00-salt -kdfopt info:mac-key -kdfopt hexkey:$key -keylen 32 HKDF

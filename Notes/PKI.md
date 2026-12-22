@@ -1,8 +1,8 @@
 **What it is:** Public Key Infrastructure — the hierarchy of Certificate Authorities (CAs), X.509 certificates, and trust stores that bind public keys to identities.
 
-**Connects to:** [[X509-CSR-SAN]] · [[Two-Tier-PKI]] · [[Ed25519]] · [[TLS-1.3]] · [[PQC-Hybrid]] · [[Lab-01-Local-CA]] · [[Lab-02-Two-Tier-PKI]]
+**Connects to:** [X509-CSR-SAN](X509-CSR-SAN.md) · [Two-Tier-PKI](Two-Tier-PKI.md) · [Ed25519](Ed25519.md) · [TLS-1.3](TLS-1.3.md) · [PQC-Hybrid](PQC-Hybrid.md) · [Lab-01-Local-CA](../Labs/Lab-01-Local-CA.md) · [Lab-02-Two-Tier-PKI](../Labs/Lab-02-Two-Tier-PKI.md)
 
-### How I proved it ([[Lab-01-Local-CA]])
+### How I proved it ([Lab-01-Local-CA](../Labs/Lab-01-Local-CA.md))
 ```powershell
 openssl verify -CAfile .\rootCA.crt .\leaf.crt
 ```

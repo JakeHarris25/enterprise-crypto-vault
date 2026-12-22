@@ -1,8 +1,8 @@
 **What it is:** An X.509 certificate binds a public key to an identity via a **CSR** (self-signed for Proof of Possession), **SAN** (the hostnames/IPs TLS actually checks, not `CN`), and `critical` extensions that verifiers must enforce or reject.
 
-**Connects to:** [[PKI]] · [[TLS-1.3]] · [[00-Crypto-MOC]] · [[OpenSSL-Cheatsheet]] · [[Lab-01-Local-CA]]
+**Connects to:** [PKI](PKI.md) · [TLS-1.3](TLS-1.3.md) · [00-Crypto-MOC](../00-Crypto-MOC.md) · [OpenSSL-Cheatsheet](OpenSSL-Cheatsheet.md) · [Lab-01-Local-CA](../Labs/Lab-01-Local-CA.md)
 
-### How I proved it ([[Lab-01-Local-CA]])
+### How I proved it ([Lab-01-Local-CA](../Labs/Lab-01-Local-CA.md))
 ```powershell
 openssl req -new -key .\leaf.key -subj "/CN=localhost" `
   -addext "subjectAltName=DNS:localhost,IP:127.0.0.1" -out leaf.csr

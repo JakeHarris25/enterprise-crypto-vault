@@ -1,4 +1,4 @@
-**Related notes:** [[00-Crypto-MOC]] · [[OpenSSL-Cheatsheet]] · [[SHA-256]] · [[HMAC]] · [[AES-Symmetric]] · [[Ed25519]] · [[HKDF]]
+**Related notes:** [00-Crypto-MOC](../00-Crypto-MOC.md) · [OpenSSL-Cheatsheet](../Notes/OpenSSL-Cheatsheet.md) · [SHA-256](../Notes/SHA-256.md) · [HMAC](../Notes/HMAC.md) · [AES-Symmetric](../Notes/AES-Symmetric.md) · [Ed25519](../Notes/Ed25519.md) · [HKDF](../Notes/HKDF.md)
 
 ## Goal
 Prove core cryptographic primitives with OpenSSL 4.1.1 in `C:\Users\jmh00\crypto-labs\lab-00`: hashing, HMAC, symmetric encryption (`AES-256-CBC` vs AEAD), asymmetric signing (`Ed25519`), and key derivation (`HKDF`). Trigger and log real integrity/verification failures.
@@ -10,7 +10,7 @@ Prove core cryptographic primitives with OpenSSL 4.1.1 in `C:\Users\jmh00\crypto
 - [x] **Symmetric (CBC vs AEAD):** Encrypt/decrypt with `AES-256-CBC` (`-pbkdf2`), attempt `-aes-256-gcm` in `openssl enc`, and trigger `bad decrypt`
 - [x] **Asymmetric (Signing & Verification):** Generate `Ed25519` keypair, sign a file, verify with the public key, and tamper with the file to trigger failure
 - [x] **Key Derivation (KDF):** Derive independent subkeys using `HKDF` (`openssl kdf`) with different `info:` labels
-- [x] Create concept notes in `Notes/` for each proven primitive and update [[OpenSSL-Cheatsheet]]
+- [x] Create concept notes in `Notes/` for each proven primitive and update [OpenSSL-Cheatsheet](../Notes/OpenSSL-Cheatsheet.md)
 
 ## Proven Commands
 ```powershell

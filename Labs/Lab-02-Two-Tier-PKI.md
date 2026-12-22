@@ -1,4 +1,4 @@
-**Related notes:** [[00-Crypto-MOC]], [[PKI]], [[X509-CSR-SAN]], [[TLS-1.3]]
+**Related notes:** [00-Crypto-MOC](../00-Crypto-MOC.md), [PKI](../Notes/PKI.md), [X509-CSR-SAN](../Notes/X509-CSR-SAN.md), [TLS-1.3](../Notes/TLS-1.3.md)
 
 ## Goal
 Build a real enterprise **two-tier PKI** in `C:\Users\jmh00\crypto-labs\lab-02`: an **Offline Root CA** signs an **Intermediate CA** (`CA:TRUE, pathlen:0`), which signs a **Leaf server cert** (`CA:FALSE`). Verify the full chain, build `fullchain.pem` in the correct order, test over TLS 1.3, and trigger broken-chain & `pathlen` failures.
@@ -11,7 +11,7 @@ Build a real enterprise **two-tier PKI** in `C:\Users\jmh00\crypto-labs\lab-02`:
 - [x] Verify the 3-tier chain (`openssl verify -CAfile rootCA.crt -untrusted interCA.crt leaf.crt`) and trigger a **missing intermediate** failure (`error 20`)
 - [x] Build `fullchain.pem` (`leaf.crt` + `interCA.crt` — **never** include `rootCA.crt`) and verify a live TLS 1.3 connection (`s_server` / `s_client`)
 - [x] Trigger a `pathlen:0` violation (attempt to have `interCA` sign a 2nd-level sub-CA and verify the chain)
-- [x] Create 6-line concept note(s) in `Notes/` (with Mermaid diagram) and update [[OpenSSL-Cheatsheet]]
+- [x] Create 6-line concept note(s) in `Notes/` (with Mermaid diagram) and update [OpenSSL-Cheatsheet](../Notes/OpenSSL-Cheatsheet.md)
 
 ## Proven Commands
 ```powershell

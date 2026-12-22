@@ -1,8 +1,8 @@
 **What it is:** An enterprise PKI hierarchy where an **offline Root CA** signs an **Intermediate CA** (`CA:TRUE, pathlen:0`), which issues day-to-day **leaf certs** (`CA:FALSE`) — containing breaches without replacing the Root CA on every endpoint.
 
-**Connects to:** [[PKI]] · [[X509-CSR-SAN]] · [[TLS-1.3]] · [[00-Crypto-MOC]] · [[OpenSSL-Cheatsheet]] · [[Lab-02-Two-Tier-PKI]]
+**Connects to:** [PKI](PKI.md) · [X509-CSR-SAN](X509-CSR-SAN.md) · [TLS-1.3](TLS-1.3.md) · [00-Crypto-MOC](../00-Crypto-MOC.md) · [OpenSSL-Cheatsheet](OpenSSL-Cheatsheet.md) · [Lab-02-Two-Tier-PKI](../Labs/Lab-02-Two-Tier-PKI.md)
 
-### How I proved it ([[Lab-02-Two-Tier-PKI]])
+### How I proved it ([Lab-02-Two-Tier-PKI](../Labs/Lab-02-Two-Tier-PKI.md))
 ```powershell
 # Verify 3-tier chain (client trusts only rootCA.crt; server sends interCA.crt)
 openssl verify -CAfile .\rootCA.crt -untrusted .\interCA.crt .\leaf.crt

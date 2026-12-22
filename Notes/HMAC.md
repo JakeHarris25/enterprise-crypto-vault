@@ -1,8 +1,8 @@
-**What it is:** Hash-based Message Authentication Code — combines a hash ([[SHA-256]]) with a shared secret key for **integrity** and **authentication**, but **not** confidentiality or non-repudiation (any key holder can forge the same tag).
+**What it is:** Hash-based Message Authentication Code — combines a hash ([SHA-256](SHA-256.md)) with a shared secret key for **integrity** and **authentication**, but **not** confidentiality or non-repudiation (any key holder can forge the same tag).
 
-**Connects to:** [[SHA-256]] · [[HKDF]] · [[00-Crypto-MOC]] · [[OpenSSL-Cheatsheet]] · [[Lab-00-Primitives]]
+**Connects to:** [SHA-256](SHA-256.md) · [HKDF](HKDF.md) · [00-Crypto-MOC](../00-Crypto-MOC.md) · [OpenSSL-Cheatsheet](OpenSSL-Cheatsheet.md) · [Lab-00-Primitives](../Labs/Lab-00-Primitives.md)
 
-### How I proved it ([[Lab-00-Primitives]])
+### How I proved it ([Lab-00-Primitives](../Labs/Lab-00-Primitives.md))
 ```powershell
 $key = openssl rand -hex -n 32
 openssl mac -macopt hexkey:$key -digest SHA256 -in .\hello1.txt HMAC

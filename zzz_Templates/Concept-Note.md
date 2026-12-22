@@ -1,4 +1,4 @@
 - **What it is:** 
-- **Connects to:** [[Related-Concept]]
+- **Connects to:** [Related-Concept](Related-Concept.md)
 - **How I proved it:** 
 - **Failure I saw:** 

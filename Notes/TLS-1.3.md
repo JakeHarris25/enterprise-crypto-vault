@@ -1,8 +1,8 @@
-**What it is:** Transport Layer Security 1.3 (RFC 8446) — a cryptographic transport protocol providing authenticated, forward-secret encryption in a 1-RTT handshake using X.509 certs, ephemeral key exchange, [[HKDF]], and AEAD ([[AES-Symmetric]]).
+**What it is:** Transport Layer Security 1.3 (RFC 8446) — a cryptographic transport protocol providing authenticated, forward-secret encryption in a 1-RTT handshake using X.509 certs, ephemeral key exchange, [HKDF](HKDF.md), and AEAD ([AES-Symmetric](AES-Symmetric.md)).
 
-**Connects to:** [[PKI]] · [[X509-CSR-SAN]] · [[AES-Symmetric]] · [[HKDF]] · [[PQC-Hybrid]] · [[Lab-01-Local-CA]]
+**Connects to:** [PKI](PKI.md) · [X509-CSR-SAN](X509-CSR-SAN.md) · [AES-Symmetric](AES-Symmetric.md) · [HKDF](HKDF.md) · [PQC-Hybrid](PQC-Hybrid.md) · [Lab-01-Local-CA](../Labs/Lab-01-Local-CA.md)
 
-### How I proved it ([[Lab-01-Local-CA]])
+### How I proved it ([Lab-01-Local-CA](../Labs/Lab-01-Local-CA.md))
 ```powershell
 # Tab 1 — Server
 openssl s_server -accept 8443 -cert leaf.crt -key leaf.key

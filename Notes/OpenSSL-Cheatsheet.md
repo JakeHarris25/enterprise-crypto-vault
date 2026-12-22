@@ -1,4 +1,4 @@
-**Connected:** [[00-Crypto-MOC]]
+**Connected:** [00-Crypto-MOC](../00-Crypto-MOC.md)
 
 > Commands are added here **only after being proven** in a lab. Every entry includes what to verify.
 
@@ -12,20 +12,20 @@ openssl version -a
 ```powershell
 openssl sha256 .\hello1.txt
 ```
-- **Pass:** Outputs a 64-hex-char (256-bit) digest; changing 1 byte changes the entire digest ([[SHA-256]]).
+- **Pass:** Outputs a 64-hex-char (256-bit) digest; changing 1 byte changes the entire digest ([SHA-256](SHA-256.md)).
 
 ```powershell
 $key = openssl rand -hex -n 32
 openssl mac -macopt hexkey:$key -digest SHA256 -in .\hello1.txt HMAC
 ```
-- **Pass:** Outputs a 64-hex-char (256-bit) keyed tag; use `hexkey:` for hex keys and `-in` so OpenSSL doesn't block on stdin ([[HMAC]]).
+- **Pass:** Outputs a 64-hex-char (256-bit) keyed tag; use `hexkey:` for hex keys and `-in` so OpenSSL doesn't block on stdin ([HMAC](HMAC.md)).
 
 ## Symmetric Encryption (AEAD / Ciphers)
 ```powershell
 openssl enc -aes-256-cbc -e -pbkdf2 -salt -in .\hello1.txt -out hello1.enc
 openssl enc -aes-256-cbc -d -pbkdf2 -salt -in .\hello1.enc -out .\hello1.dec
 ```
-- **Pass:** Round-trips plaintext identically; `openssl enc` rejects AEAD (`enc: AEAD ciphers not supported`), so never use `enc` for authenticated encryption ([[AES-Symmetric]]).
+- **Pass:** Round-trips plaintext identically; `openssl enc` rejects AEAD (`enc: AEAD ciphers not supported`), so never use `enc` for authenticated encryption ([AES-Symmetric](AES-Symmetric.md)).
 
 ## Asymmetric Keys & Signatures
 ```powershell
@@ -34,13 +34,13 @@ openssl pkey -in .\ed25519.key -pubout -out ed25519.pub
 openssl pkeyutl -sign -rawin -inkey .\ed25519.key -in .\hello1.txt -out hello1.sig
 openssl pkeyutl -verify -pubin -rawin -inkey .\ed25519.pub -in .\hello1.txt -sigfile .\hello1.sig
 ```
-- **Pass:** Prints `Signature Verified Successfully`; tampered input prints `Signature Verification Failure` ([[Ed25519]]). `-pubin` is a flag (no filename) telling `-inkey` to read a public key.
+- **Pass:** Prints `Signature Verified Successfully`; tampered input prints `Signature Verification Failure` ([Ed25519](Ed25519.md)). `-pubin` is a flag (no filename) telling `-inkey` to read a public key.
 
 ## Key Derivation (KDFs)
 ```powershell
 openssl kdf -digest SHA256 -kdfopt salt:lab00-salt -kdfopt info:encryption-key -kdfopt hexkey:$key -keylen 32 HKDF
 ```
-- **Pass:** Outputs a colon-separated 32-byte hex key; changing only `info:` derives a completely independent key ([[HKDF]]).
+- **Pass:** Outputs a colon-separated 32-byte hex key; changing only `info:` derives a completely independent key ([HKDF](HKDF.md)).
 
 ## X.509 Certificates & PKI
 ```powershell
@@ -64,7 +64,7 @@ openssl verify -CAfile .\rootCA.crt .\leaf.crt
 # Verify 3-tier chain (Root -> Intermediate -> Leaf)
 openssl verify -CAfile .\rootCA.crt -untrusted .\interCA.crt .\leaf.crt
 ```
-- **Pass:** `.\leaf.crt: OK`; missing `-CAfile` or `-untrusted` fails with `error 20 at 0 depth lookup: unable to get local issuer certificate`; violating `pathlen:0` fails with `error 25: path length constraint exceeded` ([[PKI]], [[X509-CSR-SAN]], [[Two-Tier-PKI]]).
+- **Pass:** `.\leaf.crt: OK`; missing `-CAfile` or `-untrusted` fails with `error 20 at 0 depth lookup: unable to get local issuer certificate`; violating `pathlen:0` fails with `error 25: path length constraint exceeded` ([PKI](PKI.md), [X509-CSR-SAN](X509-CSR-SAN.md), [Two-Tier-PKI](Two-Tier-PKI.md)).
 
 ## TLS / mTLS Debugging
 ```powershell
@@ -74,4 +74,4 @@ openssl s_server -accept 8443 -cert .\leaf.crt -cert_chain .\interCA.crt -key .\
 # Test TLS handshake, trust chain, and SAN hostname match
 openssl s_client -connect localhost:8443 -CAfile .\rootCA.crt -verify_hostname app.internal.local -brief
 ```
-- **Pass:** `Protocol version: TLSv1.3`, `Verification: OK`, `Verified peername: app.internal.local` ([[TLS-1.3]], [[Two-Tier-PKI]]). Missing intermediate triggers `num=20` + `num=21`; wrong hostname triggers `num=62:hostname mismatch`.
+- **Pass:** `Protocol version: TLSv1.3`, `Verification: OK`, `Verified peername: app.internal.local` ([TLS-1.3](TLS-1.3.md), [Two-Tier-PKI](Two-Tier-PKI.md)). Missing intermediate triggers `num=20` + `num=21`; wrong hostname triggers `num=62:hostname mismatch`.

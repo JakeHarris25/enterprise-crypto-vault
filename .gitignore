@@ -1,0 +1,22 @@
+# Never commit private keys, certs, CSRs, or lab artifacts
+*.key
+*.pem
+*.p12
+*.pfx
+*.csr
+*.crt
+*.cer
+*.der
+*.srl
+*.crl
+*.sig
+*.enc
+*.dec
+
+# Never commit Obsidian local config, workspace state, or plugin API tokens
+.obsidian/
+
+# OS / Sync junk
+.DS_Store
+Thumbs.db
+desktop.ini

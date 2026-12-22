@@ -1,0 +1,77 @@
+**Connected:** [[00-Crypto-MOC]]
+
+> Commands are added here **only after being proven** in a lab. Every entry includes what to verify.
+
+## Environment Check
+```powershell
+openssl version -a
+```
+- **Pass:** Shows `OpenSSL 4.1.1` and active providers.
+
+## Hashing & MACs
+```powershell
+openssl sha256 .\hello1.txt
+```
+- **Pass:** Outputs a 64-hex-char (256-bit) digest; changing 1 byte changes the entire digest ([[SHA-256]]).
+
+```powershell
+$key = openssl rand -hex -n 32
+openssl mac -macopt hexkey:$key -digest SHA256 -in .\hello1.txt HMAC
+```
+- **Pass:** Outputs a 64-hex-char (256-bit) keyed tag; use `hexkey:` for hex keys and `-in` so OpenSSL doesn't block on stdin ([[HMAC]]).
+
+## Symmetric Encryption (AEAD / Ciphers)
+```powershell
+openssl enc -aes-256-cbc -e -pbkdf2 -salt -in .\hello1.txt -out hello1.enc
+openssl enc -aes-256-cbc -d -pbkdf2 -salt -in .\hello1.enc -out .\hello1.dec
+```
+- **Pass:** Round-trips plaintext identically; `openssl enc` rejects AEAD (`enc: AEAD ciphers not supported`), so never use `enc` for authenticated encryption ([[AES-Symmetric]]).
+
+## Asymmetric Keys & Signatures
+```powershell
+openssl genpkey -algorithm ed25519 -out ed25519.key
+openssl pkey -in .\ed25519.key -pubout -out ed25519.pub
+openssl pkeyutl -sign -rawin -inkey .\ed25519.key -in .\hello1.txt -out hello1.sig
+openssl pkeyutl -verify -pubin -rawin -inkey .\ed25519.pub -in .\hello1.txt -sigfile .\hello1.sig
+```
+- **Pass:** Prints `Signature Verified Successfully`; tampered input prints `Signature Verification Failure` ([[Ed25519]]). `-pubin` is a flag (no filename) telling `-inkey` to read a public key.
+
+## Key Derivation (KDFs)
+```powershell
+openssl kdf -digest SHA256 -kdfopt salt:lab00-salt -kdfopt info:encryption-key -kdfopt hexkey:$key -keylen 32 HKDF
+```
+- **Pass:** Outputs a colon-separated 32-byte hex key; changing only `info:` derives a completely independent key ([[HKDF]]).
+
+## X.509 Certificates & PKI
+```powershell
+# Generate ECDSA P-256 Root CA key + self-signed cert
+openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out rootCA.key
+openssl req -x509 -new -key .\rootCA.key -days 3650 -subj "/CN=Lab-01 Local Root CA" -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign -out rootCA.crt
+
+# Generate leaf key + CSR with SANs
+openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out leaf.key
+openssl req -new -key .\leaf.key -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost,IP:127.0.0.1" -out leaf.csr
+
+# Sign CSR with Root CA (leaf.ext has basicConstraints=critical,CA:FALSE and extendedKeyUsage=serverAuth)
+openssl x509 -req -in .\leaf.csr -CA .\rootCA.crt -CAkey .\rootCA.key -days 365 -copy_extensions copy -extfile .\leaf.ext -out leaf.crt
+
+# Inspect any X.509 certificate
+openssl x509 -in .\leaf.crt -text -noout
+
+# Verify leaf cert against Root CA (-CAfile MUST come before leaf cert)
+openssl verify -CAfile .\rootCA.crt .\leaf.crt
+
+# Verify 3-tier chain (Root -> Intermediate -> Leaf)
+openssl verify -CAfile .\rootCA.crt -untrusted .\interCA.crt .\leaf.crt
+```
+- **Pass:** `.\leaf.crt: OK`; missing `-CAfile` or `-untrusted` fails with `error 20 at 0 depth lookup: unable to get local issuer certificate`; violating `pathlen:0` fails with `error 25: path length constraint exceeded` ([[PKI]], [[X509-CSR-SAN]], [[Two-Tier-PKI]]).
+
+## TLS / mTLS Debugging
+```powershell
+# Start local test TLS server (use -cert_chain for intermediate CAs)
+openssl s_server -accept 8443 -cert .\leaf.crt -cert_chain .\interCA.crt -key .\leaf.key
+
+# Test TLS handshake, trust chain, and SAN hostname match
+openssl s_client -connect localhost:8443 -CAfile .\rootCA.crt -verify_hostname app.internal.local -brief
+```
+- **Pass:** `Protocol version: TLSv1.3`, `Verification: OK`, `Verified peername: app.internal.local` ([[TLS-1.3]], [[Two-Tier-PKI]]). Missing intermediate triggers `num=20` + `num=21`; wrong hostname triggers `num=62:hostname mismatch`.

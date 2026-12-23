@@ -66,6 +66,22 @@ openssl verify -CAfile .\rootCA.crt -untrusted .\interCA.crt .\leaf.crt
 ```
 - **Pass:** `.\leaf.crt: OK`; missing `-CAfile` or `-untrusted` fails with `error 20 at 0 depth lookup: unable to get local issuer certificate`; violating `pathlen:0` fails with `error 25: path length constraint exceeded` ([PKI](PKI.md), [X509-CSR-SAN](X509-CSR-SAN.md), [Two-Tier-PKI](Two-Tier-PKI.md)).
 
+## Revocation (CRL & OCSP)
+```powershell
+# Revoke a cert & regenerate CRL
+openssl ca -config .\ca.cnf -revoke .\revoked.crt -crl_reason keyCompromise
+openssl ca -config .\ca.cnf -gencrl -out ca.crl
+openssl crl -in .\ca.crl -text -noout
+
+# Verify with CRL enforcement (-CRLfile is case-sensitive)
+openssl verify -CAfile .\ca.crt -CRLfile .\ca.crl -crl_check .\revoked.crt
+
+# Local OCSP responder (Tab 1) & live status query (Tab 2)
+openssl ocsp -index .\index.txt -port 8888 -CA .\ca.crt -rsigner .\ca.crt -rkey .\ca.key -text
+openssl ocsp -url http://localhost:8888 -CAfile .\ca.crt -issuer .\ca.crt -cert .\revoked.crt
+```
+- **Pass:** Revoked cert fails CRL check with `error 23: certificate revoked` and returns `Response verify OK` / `revoked` on OCSP ([Revocation-CRL-OCSP](Revocation-CRL-OCSP.md), [Lab-03-Revocation](../Labs/Lab-03-Revocation.md)). Omitting `-CRLfile` fails with `error 3: unable to get certificate CRL`.
+
 ## TLS / mTLS Debugging
 ```powershell
 # Start local test TLS server (use -cert_chain for intermediate CAs)

@@ -15,7 +15,7 @@ Hands-on enterprise cryptography lab logs, atomic concept notes, Mermaid diagram
 - [x] [Lab-00-Primitives](Labs/Lab-00-Primitives.md) — [SHA-256](Notes/SHA-256.md), [HMAC](Notes/HMAC.md), [AES-Symmetric](Notes/AES-Symmetric.md), [Ed25519](Notes/Ed25519.md), [HKDF](Notes/HKDF.md)
 - [x] [Lab-01-Local-CA](Labs/Lab-01-Local-CA.md) — [PKI](Notes/PKI.md), [X509-CSR-SAN](Notes/X509-CSR-SAN.md), [TLS-1.3](Notes/TLS-1.3.md) (`X25519MLKEM768`)
 - [x] [Lab-02-Two-Tier-PKI](Labs/Lab-02-Two-Tier-PKI.md) — [Two-Tier-PKI](Notes/Two-Tier-PKI.md) (Offline Root → Intermediate CA `pathlen:0` → Leaf, `fullchain.pem`)
-- [ ] **Lab-03-Revocation** — CRLs, `-crl_check`, OCSP
+- [x] [Lab-03-Revocation](Labs/Lab-03-Revocation.md) — [Revocation-CRL-OCSP](Notes/Revocation-CRL-OCSP.md) (CRLs, `-crl_check`, live OCSP responder)
 - [ ] **Lab-04-Keystores-and-Formats** — PEM, DER, PKCS#8, PKCS#12
 - [ ] **Lab-05-TLS-1.3-Deep-Dive** — Cipher suites, SNI, ALPN, key shares, session resumption
 - [ ] **Lab-06-mTLS** — Mutual TLS (`clientAuth`)

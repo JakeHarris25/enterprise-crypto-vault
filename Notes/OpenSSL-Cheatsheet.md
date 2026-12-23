@@ -86,6 +86,23 @@ openssl s_client -connect localhost:8443 -CAfile .\ca.crt -verify_hostname good.
 ```
 - **Pass:** Revoked cert fails CRL check with `error 23: certificate revoked` and returns `Response verify OK` / `revoked` on OCSP ([Revocation-CRL-OCSP](Revocation-CRL-OCSP.md), [Lab-03-Revocation](../Labs/Lab-03-Revocation.md)). Omitting `-CRLfile` fails with `error 3: unable to get certificate CRL`.
 
+## Formats & Keystores (PEM / DER / PKCS#8 / PKCS#12)
+```powershell
+# PEM <-> DER
+openssl x509 -in .\leaf.crt -outform DER -out leaf.der
+openssl x509 -in .\leaf.der -inform DER -text -noout
+
+# Encrypt private key into PKCS#8
+openssl pkcs8 -topk8 -in .\leaf.key -out .\leaf-enc.key
+
+# Bundle & extract PKCS#12 (.pfx / .p12)
+openssl pkcs12 -export -inkey .\leaf.key -in .\leaf.crt -certfile .\interCA.crt -out app.pfx
+openssl pkcs12 -in .\app.pfx -info -noout
+openssl pkcs12 -nokeys -in .\app.pfx -out extracted-chain.pem
+openssl pkcs12 -nocerts -in .\app.pfx -out extracted.key
+```
+- **Pass:** `-info -noout` shows PBES2/PBKDF2/AES-256-CBC + HMAC-SHA256 + cert/key bags; wrong `-inform` fails with `Could not find or decode certificate` ([Key-and-Cert-Formats](Key-and-Cert-Formats.md), [Lab-04-Keystores-and-Formats](../Labs/Lab-04-Keystores-and-Formats.md)).
+
 ## TLS / mTLS Debugging
 ```powershell
 # Start local test TLS server (use -cert_chain for intermediate CAs)

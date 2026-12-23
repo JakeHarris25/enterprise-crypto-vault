@@ -76,9 +76,13 @@ openssl crl -in .\ca.crl -text -noout
 # Verify with CRL enforcement (-CRLfile is case-sensitive)
 openssl verify -CAfile .\ca.crt -CRLfile .\ca.crl -crl_check .\revoked.crt
 
-# Local OCSP responder (Tab 1) & live status query (Tab 2)
+# Local OCSP responder (Tab 1) & live status query + save DER staple (Tab 2)
 openssl ocsp -index .\index.txt -port 8888 -CA .\ca.crt -rsigner .\ca.crt -rkey .\ca.key -text
-openssl ocsp -url http://localhost:8888 -CAfile .\ca.crt -issuer .\ca.crt -cert .\revoked.crt
+openssl ocsp -url http://localhost:8888 -CAfile .\ca.crt -issuer .\ca.crt -cert .\good.crt -respout .\good.ocsp
+
+# OCSP Stapling over TLS 1.3
+openssl s_server -accept 8443 -cert .\good.crt -key .\good.key -status_file .\good.ocsp
+openssl s_client -connect localhost:8443 -CAfile .\ca.crt -verify_hostname good.local -status
 ```
 - **Pass:** Revoked cert fails CRL check with `error 23: certificate revoked` and returns `Response verify OK` / `revoked` on OCSP ([Revocation-CRL-OCSP](Revocation-CRL-OCSP.md), [Lab-03-Revocation](../Labs/Lab-03-Revocation.md)). Omitting `-CRLfile` fails with `error 3: unable to get certificate CRL`.
 

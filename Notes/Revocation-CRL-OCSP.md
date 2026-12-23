@@ -9,11 +9,15 @@ openssl ca -config .\ca.cnf -revoke .\revoked.crt -crl_reason keyCompromise
 openssl ca -config .\ca.cnf -gencrl -out ca.crl
 openssl verify -CAfile .\ca.crt -CRLfile .\ca.crl -crl_check .\good.crt
 
-# Live OCSP responder (Tab 1) & query (Tab 2)
+# Live OCSP responder (Tab 1) & query + cache DER response (Tab 2)
 openssl ocsp -index .\index.txt -port 8888 -CA .\ca.crt -rsigner .\ca.crt -rkey .\ca.key -text
-openssl ocsp -url http://localhost:8888 -CAfile .\ca.crt -issuer .\ca.crt -cert .\revoked.crt
+openssl ocsp -url http://localhost:8888 -CAfile .\ca.crt -issuer .\ca.crt -cert .\good.crt -respout .\good.ocsp
+
+# OCSP Stapling over TLS 1.3 (OCSP responder stopped!)
+openssl s_server -accept 8443 -cert .\good.crt -key .\good.key -status_file .\good.ocsp
+openssl s_client -connect localhost:8443 -CAfile .\ca.crt -verify_hostname good.local -status
 ```
-- **Pass:** `good.crt` → `OK` / `good`; `revoked.crt` → `error 23: certificate revoked` (CRL) and `Response verify OK` / `revoked` (`Reason: keyCompromise`) (OCSP).
+- **Pass:** `good.crt` → `OK` / `good` (stapled inside TLS 1.3 with `OCSP Response Status: successful (0x0)` while `:8888` was offline); `revoked.crt` → `error 23: certificate revoked` (CRL) and `Response verify OK` / `revoked` (`Reason: keyCompromise`) (OCSP).
 
 ### Failure I saw
 - `error 23 at 0 depth lookup: certificate revoked` → CRL enforcement worked on serial `1001`.

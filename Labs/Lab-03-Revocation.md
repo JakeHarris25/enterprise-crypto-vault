@@ -31,8 +31,12 @@ openssl verify -CAfile .\ca.crt -CRLfile .\ca.crl -crl_check .\revoked.crt
 
 # 4) Live OCSP responder (Tab 1) & client queries (Tab 2)
 openssl ocsp -index .\index.txt -port 8888 -CA .\ca.crt -rsigner .\ca.crt -rkey .\ca.key -text
-openssl ocsp -url http://localhost:8888 -CAfile .\ca.crt -issuer .\ca.crt -cert .\good.crt
+openssl ocsp -url http://localhost:8888 -CAfile .\ca.crt -issuer .\ca.crt -cert .\good.crt -respout .\good.ocsp
 openssl ocsp -url http://localhost:8888 -CAfile .\ca.crt -issuer .\ca.crt -cert .\revoked.crt
+
+# 5) Live OCSP Stapling over TLS 1.3 (with OCSP responder stopped)
+openssl s_server -accept 8443 -cert .\good.crt -key .\good.key -status_file .\good.ocsp
+openssl s_client -connect localhost:8443 -CAfile .\ca.crt -verify_hostname good.local -status
 ```
 
 ## Failures Observed
